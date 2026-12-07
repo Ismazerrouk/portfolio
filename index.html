@@ -32,6 +32,18 @@
 
     <!-- Styles -->
     <link rel="stylesheet" href="assets/css/style.css">
+    <!-- ===== Réglages des outils (à remplir) =====
+         goatcounter : code du site GoatCounter (ex. "ismazerrouk" pour https://ismazerrouk.goatcounter.com)
+         calendly    : lien Calendly complet (ex. "https://calendly.com/xxx/15min")
+         formspree   : endpoint Formspree (ex. "https://formspree.io/f/abcdwxyz")
+         Laisser vide = l'outil reste désactivé (le formulaire utilise alors FormSubmit). -->
+    <script>
+        window.SITE_CONFIG = {
+            goatcounter: '',
+            calendly: '',
+            formspree: ''
+        };
+    </script>
     <script>
         (function () {
             try {
@@ -88,11 +100,15 @@
                         Je suis <strong>Ismaël Zerrouk</strong>, ingénieur en mathématiques appliquées et consultant Data Analyst &amp; Data Product. J'aide les équipes marketing, CRM et produit à mieux connaître leurs clients et à agir dessus&nbsp;: segmentation, recommandation, pilotage et data products fiables.
                     </p>
                     <div class="hero-cta">
-                        <a class="btn btn-primary" href="#contact">
+                        <a class="btn btn-primary" href="#contact" data-track="cta-contact-hero">
                             Parlons de votre sujet data
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         </a>
-                        <a class="btn btn-ghost" href="assets/download/CV_DATA_ANALYST_ATS_2024.pdf" download>
+                        <a class="btn btn-ghost js-calendly" href="#contact" target="_blank" rel="noopener" data-track="calendly-hero" hidden>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            15 min pour échanger
+                        </a>
+                        <a class="btn btn-link" href="assets/download/CV_DATA_ANALYST_ATS_2024.pdf" download data-track="cv-hero">
                             <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                             Télécharger mon CV
                         </a>
@@ -482,11 +498,15 @@
                 <div class="contact-grid">
                     <div class="contact-info">
                         <h3>Restons en contact</h3>
-                        <p>Un sujet de customer analytics, de segmentation ou de data product, ou simplement envie d'échanger&nbsp;? Écrivez-moi directement.</p>
+                        <p>Un sujet de customer analytics, de segmentation ou de data product, ou simplement envie d'échanger&nbsp;? Écrivez-moi via le formulaire ou directement.</p>
+                        <a class="btn btn-primary contact-calendly js-calendly" href="#contact" target="_blank" rel="noopener" data-track="calendly-contact" hidden>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                            Réserver 15 min pour échanger
+                        </a>
                         <ul class="contact-list">
                             <li>
                                 <span class="contact-label">Email</span>
-                                <a href="mailto:ismael.zerroukpro@gmail.com">ismael.zerroukpro@gmail.com</a>
+                                <a href="mailto:ismael.zerroukpro@gmail.com" data-track="email-contact">ismael.zerroukpro@gmail.com</a>
                             </li>
                             <li>
                                 <span class="contact-label">Téléphone</span>
@@ -494,7 +514,7 @@
                             </li>
                             <li>
                                 <span class="contact-label">LinkedIn</span>
-                                <a href="https://www.linkedin.com/in/ismael-zerrouk/" target="_blank" rel="noopener">linkedin.com/in/ismael-zerrouk</a>
+                                <a href="https://www.linkedin.com/in/ismael-zerrouk/" target="_blank" rel="noopener" data-track="linkedin-contact">linkedin.com/in/ismael-zerrouk</a>
                             </li>
                             <li>
                                 <span class="contact-label">GitHub</span>
@@ -506,6 +526,8 @@
                         <input type="hidden" name="_subject" value="Nouveau message via le portfolio">
                         <input type="hidden" name="_captcha" value="false">
                         <input type="hidden" name="_template" value="table">
+                        <input type="hidden" name="source" value="">
+                        <input type="hidden" name="referrer" value="">
                         <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
                         <div class="form-row">
                             <label>
@@ -517,6 +539,10 @@
                                 <input type="email" name="email" required autocomplete="email">
                             </label>
                         </div>
+                        <label>
+                            <span>Entreprise <small>(facultatif)</small></span>
+                            <input type="text" name="company" autocomplete="organization">
+                        </label>
                         <label>
                             <span>Sujet</span>
                             <input type="text" name="subject">

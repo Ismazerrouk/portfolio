@@ -37,6 +37,44 @@
         });
     }
 
+    // ---------- Outils de suivi (GoatCounter, Calendly, source des leads) ----------
+    var config = window.SITE_CONFIG || {};
+
+    function track(name) {
+        if (window.goatcounter && window.goatcounter.count) {
+            window.goatcounter.count({ path: name, title: name, event: true });
+        }
+    }
+
+    if (config.goatcounter) {
+        var gc = document.createElement('script');
+        gc.async = true;
+        gc.src = 'https://gc.zgo.at/count.js';
+        gc.setAttribute('data-goatcounter', 'https://' + config.goatcounter + '.goatcounter.com/count');
+        document.head.appendChild(gc);
+    }
+
+    document.querySelectorAll('[data-track]').forEach(function (el) {
+        el.addEventListener('click', function () { track(el.getAttribute('data-track')); });
+    });
+
+    if (config.calendly) {
+        document.querySelectorAll('.js-calendly').forEach(function (el) {
+            el.href = config.calendly;
+            el.hidden = false;
+        });
+    }
+
+    // Mémorise d'où vient le visiteur (UTM ou site référent) pour le joindre au formulaire
+    try {
+        var params = new URLSearchParams(window.location.search);
+        var utm = ['utm_source', 'utm_medium', 'utm_campaign'].map(function (k) { return params.get(k); }).filter(Boolean).join(' / ');
+        if (utm) sessionStorage.setItem('lead_source', utm);
+        if (!sessionStorage.getItem('lead_referrer') && document.referrer && document.referrer.indexOf(location.host) === -1) {
+            sessionStorage.setItem('lead_referrer', document.referrer);
+        }
+    } catch (e) {}
+
     // ---------- Theme toggle (clair / sombre) ----------
     var root = document.documentElement;
     var themeBtn = document.getElementById('theme-toggle');
@@ -153,10 +191,15 @@
             if (status) status.textContent = 'Envoi en cours…';
             if (submitBtn) submitBtn.disabled = true;
 
+            try {
+                form.elements.source.value = sessionStorage.getItem('lead_source') || 'direct';
+                form.elements.referrer.value = sessionStorage.getItem('lead_referrer') || '';
+            } catch (e) {}
+
             var data = new FormData(form);
-            var action = form.action.indexOf('/ajax/') !== -1
-                ? form.action
-                : form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/');
+            var action = config.formspree
+                ? config.formspree
+                : (form.action.indexOf('/ajax/') !== -1 ? form.action : form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'));
 
             fetch(action, {
                 method: 'POST',
@@ -168,6 +211,7 @@
                     return response.json().catch(function () { return {}; });
                 })
                 .then(function () {
+                    track('formulaire-envoye');
                     form.reset();
                     if (status) status.textContent = 'Merci ! Votre message a bien été envoyé.';
                 })
