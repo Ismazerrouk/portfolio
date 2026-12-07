@@ -37,6 +37,30 @@
         });
     }
 
+    // ---------- Theme toggle (clair / sombre) ----------
+    var root = document.documentElement;
+    var themeBtn = document.getElementById('theme-toggle');
+    var themeMeta = document.querySelector('meta[name="theme-color"]');
+
+    function applyTheme(dark) {
+        if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
+        if (themeBtn) {
+            themeBtn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            themeBtn.setAttribute('aria-label', dark ? 'Activer le mode clair' : 'Activer le mode sombre');
+        }
+        if (themeMeta) themeMeta.setAttribute('content', dark ? '#14181f' : '#faf8f5');
+    }
+
+    applyTheme(root.getAttribute('data-theme') === 'dark');
+
+    if (themeBtn) {
+        themeBtn.addEventListener('click', function () {
+            var dark = root.getAttribute('data-theme') !== 'dark';
+            applyTheme(dark);
+            try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+        });
+    }
+
     // ---------- 2. Mobile nav toggle ----------
     var toggle = document.querySelector('.nav-toggle');
     var nav = document.getElementById('primary-nav');
